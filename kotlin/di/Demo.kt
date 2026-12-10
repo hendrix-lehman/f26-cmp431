@@ -77,11 +77,17 @@ fun main() {
   // Main Code - Production
   // calculateGrade function depends on the third-party library class VendorCalculator, which we cannot modify.
   // We can use the Adapter pattern to adapt the VendorCalculator to our Calculator interface.
+  println("Running main code...")
   val vendorCalculator = VendorCalculator()
+  println("VendorCalculator average of [90.0, 80.0, 70.0]: ${vendorCalculator.calculateAverage(listOf(90.0, 80.0, 70.0))}") // Output: VendorCalculator average of [90.0, 80.0, 70.0]: 80.0
   val adapter = VendorCalculatorAdapter(vendorCalculator)
+  println("Adapter average of [90.0, 80.0, 70.0]: ${adapter.calculateAverage(listOf(90.0, 80.0, 70.0))}") // Output: Adapter average of [90.0, 80.0, 70.0]: 80.0
   val app = SchoolOfficialApp(adapter)
+  println("app: $app")
   val grade = app.calculateGrade(listOf(90.0, 80.0, 70.0), 85.0, 95.0)
   println("Final Grade: $grade") // Output: Final Grade: B
+
+  println("secret code")
 
   // Test Code - Testing Harness
   testCalculateGrade()
